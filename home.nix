@@ -78,7 +78,7 @@
     nixpkgs-fmt
 
     # media player
-    mpv
+    (config.lib.nixGL.wrap mpv)
     
     # cleaning
     bleachbit
