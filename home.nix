@@ -77,6 +77,9 @@
     nixd
     nixpkgs-fmt
 
+    # media player
+    mpv
+    
     # cleaning
     bleachbit
 
