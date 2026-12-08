@@ -529,6 +529,10 @@
       };
     };
   };
+
+  # opencode rewrites cli.json itself; overwrite it on activation
+  xdg.configFile."opencode/cli.json".force = true;
+
   # ── pi coding agent ────────────────────────────────────────────────
   programs.pi-coding-agent = {
     enable = true;
