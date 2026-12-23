@@ -1,7 +1,7 @@
 { config, pkgs, nixgl, inputs, ... }:
 
 {
-  imports = [ ./modules/nixvim.nix ./modules/doom.nix ];
+  imports = [ ./modules/nixvim.nix ./modules/doom.nix ./modules/oh-my-pi.nix ];
 
   home.username = "vkolli";
   home.homeDirectory = "/home/vkolli";
@@ -99,6 +99,7 @@
     dive # Useful for inspecting docker/OCI image layers
 
     # development environemnt
+    nodejs
     devenv
     devbox
     openmpi
@@ -532,23 +533,6 @@
 
   # opencode rewrites cli.json itself; overwrite it on activation
   xdg.configFile."opencode/cli.json".force = true;
-
-  # ── pi coding agent ────────────────────────────────────────────────
-  programs.pi-coding-agent = {
-    enable = true;
-
-    settings = {
-      defaultProvider = "ollama";
-      defaultModel = "smtek/Qwen4-35B-A3B:IQ4_XS";
-    };
-
-    models.providers.ollama = {
-      baseUrl = "http://127.0.0.1:11434/v1";
-      api = "openai-completions";
-      apiKey = "ollama";
-      models = [ { id = "smtek/Qwen4-35B-A3B:IQ4_XS"; } ];
-    };
-  };
 
   # ── background services ────────────────────────────────────────────
   systemd.user.services.ollama = {
