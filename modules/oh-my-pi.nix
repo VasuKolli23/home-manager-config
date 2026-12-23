@@ -10,7 +10,7 @@
   home.file.".omp/agent/models.yml".text = ''
     providers:
       ollama:
-        baseUrl: http://127.0.0.1:11434
+        baseUrl: "http://127.0.0.1:11434/v1"
         api: openai-completions
         auth: none
         discovery:
