@@ -487,7 +487,7 @@
       default_agent = "plan";
 
       # 1. Set your default model here so OpenCode knows to use it
-      model = "qwen3.8:27b-mtp-q4_K_M";
+      model = "ollama/smtek/Qwen4-35B-A3B:IQ4_XS";
 
       permission = {
         "bash" = "ask";
@@ -511,8 +511,8 @@
 
           # Explicitly declare your local models here
           models = {
-            "qwen3.8:27b-mtp-q4_K_M" = {
-              name = "qwen3.8:27b-mtp-q4_K_M";
+            "smtek/Qwen4-35B-A3B:IQ4_XS" = {
+              name = "smtek/Qwen4-35B-A3B:IQ4_XS";
             };
           };
         }; # <--- ollama block closes here now
@@ -539,14 +539,14 @@
 
     settings = {
       defaultProvider = "ollama";
-      defaultModel = "qwen3.8:27b-mtp-q4_K_M";
+      defaultModel = "smtek/Qwen4-35B-A3B:IQ4_XS";
     };
 
     models.providers.ollama = {
       baseUrl = "http://127.0.0.1:11434/v1";
       api = "openai-completions";
       apiKey = "ollama";
-      models = [ { id = "qwen3.8:27b-mtp-q4_K_M"; } ];
+      models = [ { id = "smtek/Qwen4-35B-A3B:IQ4_XS"; } ];
     };
   };
 
@@ -587,6 +587,7 @@
       Environment = [
         # Point it to your local Ollama
         "OLLAMA_BASE_URL=http://127.0.0.1:11434"
+        "DEFAULT_MODELS=smtek/Qwen4-35B-A3B:IQ4_XS"
         # The port you will use to access it from Windows (default is 8080)
         "PORT=8080"
         # %h is systemd shorthand for your home directory.
